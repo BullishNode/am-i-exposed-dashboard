@@ -139,6 +139,7 @@
         <div><label>Category</label><input id="ent-cat" type="text" placeholder="exchange, service, etc."></div>
       </div>
       <div class="field"><label>Description (optional)</label><input id="ent-desc" type="text" placeholder="Optional description"></div>
+      <div class="field"><label>Addresses (at least one, one per line)</label><textarea id="ent-addrs" style="min-height:60px" placeholder="bc1q...&#10;1A1z..."></textarea></div>
       <div class="actions"><button class="btn-primary" onclick="createEntity()">Create Entity</button></div>
     </section>
     <div id="entities-status"></div>
@@ -335,16 +336,20 @@ async function chainTrace() {
 
 // ── Entities ──
 async function createEntity() {
+  const addresses = document.getElementById('ent-addrs').value.trim().split('\n').map(s => s.trim()).filter(Boolean);
+  if (!addresses.length) { setStatus('entities-status', 'error', 'At least one address is required'); return; }
   try {
     const data = await post('/api/v1/entities', {
       name: document.getElementById('ent-name').value.trim(),
       category: document.getElementById('ent-cat').value.trim(),
       description: document.getElementById('ent-desc').value.trim() || undefined,
+      addresses,
     });
-    setStatus('entities-status', 'success', `Created entity #${data.id}: ${data.name}`);
+    setStatus('entities-status', 'success', `Created entity #${data.id}: ${data.name} (${data.addressCount} addresses)`);
     document.getElementById('ent-name').value = '';
     document.getElementById('ent-cat').value = '';
     document.getElementById('ent-desc').value = '';
+    document.getElementById('ent-addrs').value = '';
     loadEntities();
   } catch (err) { setStatus('entities-status', 'error', err.message); }
 }
