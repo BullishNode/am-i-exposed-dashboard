@@ -7,8 +7,6 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', monospace; background: #0a0a0f; color: #e0e0e0; min-height: 100vh; }
-
-  /* Layout */
   .app { max-width: 1200px; margin: 0 auto; padding: 20px; }
   header { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid #1e1e2e; margin-bottom: 24px; }
   header h1 { font-size: 18px; font-weight: 600; color: #fff; }
@@ -16,34 +14,25 @@
   .connection input { background: #12121a; border: 1px solid #2a2a3e; color: #e0e0e0; padding: 6px 12px; border-radius: 6px; font-size: 13px; width: 280px; }
   .connection .dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; }
   .connection .dot.ok { background: #28d065; }
-
-  /* Tabs */
-  .tabs { display: flex; gap: 4px; margin-bottom: 20px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
   .tab { padding: 8px 16px; background: #12121a; border: 1px solid #1e1e2e; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 13px; color: #888; }
   .tab.active { background: #1a1a2e; border-bottom-color: #1a1a2e; color: #fff; }
-
-  /* Panels */
   .panel { display: none; background: #1a1a2e; border: 1px solid #1e1e2e; border-radius: 0 8px 8px 8px; padding: 20px; }
   .panel.active { display: block; }
-
-  /* Form elements */
   label { display: block; font-size: 12px; color: #888; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
   input, select, textarea { background: #12121a; border: 1px solid #2a2a3e; color: #e0e0e0; padding: 8px 12px; border-radius: 6px; font-size: 14px; width: 100%; font-family: monospace; }
-  textarea { min-height: 120px; resize: vertical; }
+  textarea { min-height: 100px; resize: vertical; }
   .row { display: flex; gap: 12px; margin-bottom: 12px; }
   .row > * { flex: 1; }
   .field { margin-bottom: 12px; }
-
-  /* Buttons */
   button { padding: 8px 20px; border-radius: 6px; border: none; cursor: pointer; font-size: 13px; font-weight: 600; }
   .btn-primary { background: #f97316; color: #000; }
   .btn-primary:hover { background: #fb923c; }
   .btn-primary:disabled { background: #555; cursor: not-allowed; }
   .btn-danger { background: #ef4444; color: #fff; }
+  .btn-danger:hover { background: #f87171; }
   .btn-secondary { background: #2a2a3e; color: #e0e0e0; }
   .actions { display: flex; gap: 8px; margin-top: 16px; }
-
-  /* Results */
   .result { margin-top: 20px; }
   .result-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .grade { font-size: 32px; font-weight: 800; padding: 8px 16px; border-radius: 8px; }
@@ -52,10 +41,7 @@
   .grade-c { background: #eab30820; color: #eab308; }
   .grade-d { background: #f9731620; color: #f97316; }
   .grade-f { background: #ef444420; color: #ef4444; }
-  .score-text { font-size: 14px; color: #888; }
   .tx-type { font-size: 13px; color: #f97316; background: #f9731615; padding: 4px 10px; border-radius: 4px; }
-
-  /* Findings */
   .finding { padding: 10px 14px; margin-bottom: 8px; border-radius: 6px; border-left: 3px solid; }
   .finding.critical { border-color: #ef4444; background: #ef444410; }
   .finding.high { border-color: #f97316; background: #f9731610; }
@@ -67,41 +53,37 @@
   .finding-impact { float: right; font-weight: 700; font-size: 13px; }
   .finding-impact.neg { color: #ef4444; }
   .finding-impact.pos { color: #28d065; }
-
-  /* Entities */
   .entity { padding: 10px 14px; margin-bottom: 8px; border-radius: 6px; background: #12121a; border: 1px solid #2a2a3e; }
   .entity-name { font-weight: 600; color: #fff; font-size: 14px; }
   .entity-meta { font-size: 12px; color: #888; margin-top: 4px; display: flex; gap: 16px; flex-wrap: wrap; }
-  .entity-meta span { display: inline-flex; align-items: center; gap: 4px; }
-  .tag { font-size: 11px; padding: 2px 8px; border-radius: 3px; font-weight: 600; }
-  .tag-builtin { background: #3b82f620; color: #3b82f6; }
-  .tag-custom { background: #f9731620; color: #f97316; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 3px; font-weight: 600; display: inline-block; }
+  .tag-cat { background: #3b82f620; color: #3b82f6; }
   .tag-backward { background: #eab30815; color: #eab308; }
   .tag-forward { background: #28d06515; color: #28d065; }
-  .tag-ofac { background: #ef444430; color: #ef4444; }
-
-  /* Labels table */
   .label-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
   .label-table th, .label-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #1e1e2e; font-size: 13px; }
   .label-table th { color: #888; font-size: 11px; text-transform: uppercase; }
-
-  /* JSON viewer */
+  .label-table tr:hover td { background: #12121a; }
   .json-toggle { font-size: 12px; color: #3b82f6; cursor: pointer; margin-top: 8px; }
   .json-viewer { background: #0a0a0f; border: 1px solid #1e1e2e; border-radius: 6px; padding: 12px; margin-top: 8px; font-size: 12px; max-height: 400px; overflow: auto; white-space: pre-wrap; word-break: break-all; display: none; }
   .json-viewer.open { display: block; }
-
-  /* Status bar */
   .status { padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-top: 12px; }
   .status.error { background: #ef444420; color: #ef4444; }
   .status.loading { background: #3b82f620; color: #3b82f6; }
   .status.success { background: #28d06520; color: #28d065; }
-
-  /* Spinner */
   .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #333; border-top-color: #f97316; border-radius: 50%; animation: spin 0.6s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-
   section { margin-bottom: 16px; }
   section h3 { font-size: 14px; color: #888; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .entity-card { background: #12121a; border: 1px solid #2a2a3e; border-radius: 8px; padding: 14px; margin-bottom: 10px; }
+  .entity-card-header { display: flex; justify-content: space-between; align-items: center; }
+  .entity-card-name { font-weight: 600; color: #fff; font-size: 15px; }
+  .entity-card-meta { font-size: 12px; color: #888; margin-top: 4px; }
+  .addr-list { margin-top: 8px; }
+  .addr-item { font-size: 12px; color: #aaa; padding: 4px 0; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1e1e2e; }
+  .addr-item:first-child { border-top: none; }
+  .clickable { cursor: pointer; }
+  .clickable:hover { color: #f97316; }
 </style>
 </head>
 <body>
@@ -117,152 +99,129 @@
   <div class="tabs">
     <div class="tab active" data-tab="scan">Scan TX</div>
     <div class="tab" data-tab="trace">Chain Trace</div>
+    <div class="tab" data-tab="entities">Entities</div>
     <div class="tab" data-tab="labels">Labels</div>
-    <div class="tab" data-tab="check">Check Address</div>
+    <div class="tab" data-tab="lookup">Lookup</div>
   </div>
 
   <!-- Scan TX -->
   <div id="panel-scan" class="panel active">
-    <div class="field">
-      <label>Transaction ID</label>
-      <input id="scan-txid" type="text" placeholder="64-character hex txid">
-    </div>
+    <div class="field"><label>Transaction ID</label><input id="scan-txid" type="text" placeholder="64-character hex txid"></div>
     <div class="row">
-      <div>
-        <label>Chain Depth</label>
-        <input id="scan-depth" type="number" value="6" min="0" max="20">
-      </div>
-      <div>
-        <label>Network</label>
-        <select id="scan-network"><option>mainnet</option><option>testnet4</option><option>signet</option></select>
-      </div>
-      <div>
-        <label>Min Sats</label>
-        <input id="scan-minsats" type="number" value="1000" min="0">
-      </div>
+      <div><label>Chain Depth</label><input id="scan-depth" type="number" value="6" min="0" max="20"></div>
+      <div><label>Network</label><select id="scan-network"><option>mainnet</option><option>testnet4</option><option>signet</option></select></div>
+      <div><label>Min Sats</label><input id="scan-minsats" type="number" value="1000" min="0"></div>
     </div>
-    <div class="actions">
-      <button id="scan-btn" class="btn-primary" onclick="scanTx()">Scan Transaction</button>
-    </div>
+    <div class="actions"><button id="scan-btn" class="btn-primary" onclick="scanTx()">Scan Transaction</button></div>
     <div id="scan-status"></div>
     <div id="scan-result"></div>
   </div>
 
   <!-- Chain Trace -->
   <div id="panel-trace" class="panel">
-    <div class="field">
-      <label>Transaction ID</label>
-      <input id="trace-txid" type="text" placeholder="64-character hex txid">
-    </div>
+    <div class="field"><label>Transaction ID</label><input id="trace-txid" type="text" placeholder="64-character hex txid"></div>
     <div class="row">
-      <div>
-        <label>Depth</label>
-        <input id="trace-depth" type="number" value="6" min="0" max="20">
-      </div>
-      <div>
-        <label>Direction</label>
-        <select id="trace-dir"><option>both</option><option>backward</option><option>forward</option></select>
-      </div>
-      <div>
-        <label>Min Sats</label>
-        <input id="trace-minsats" type="number" value="1000" min="0">
-      </div>
+      <div><label>Depth</label><input id="trace-depth" type="number" value="6" min="0" max="20"></div>
+      <div><label>Direction</label><select id="trace-dir"><option>both</option><option>backward</option><option>forward</option></select></div>
+      <div><label>Min Sats</label><input id="trace-minsats" type="number" value="1000" min="0"></div>
     </div>
-    <div class="actions">
-      <button class="btn-primary" onclick="chainTrace()">Trace</button>
-    </div>
+    <div class="actions"><button class="btn-primary" onclick="chainTrace()">Trace</button></div>
     <div id="trace-status"></div>
     <div id="trace-result"></div>
+  </div>
+
+  <!-- Entities -->
+  <div id="panel-entities" class="panel">
+    <section>
+      <h3>Create Entity</h3>
+      <div class="row">
+        <div><label>Name</label><input id="ent-name" type="text" placeholder="Entity name"></div>
+        <div><label>Category</label><input id="ent-cat" type="text" placeholder="exchange, service, etc."></div>
+      </div>
+      <div class="field"><label>Description (optional)</label><input id="ent-desc" type="text" placeholder="Optional description"></div>
+      <div class="actions"><button class="btn-primary" onclick="createEntity()">Create Entity</button></div>
+    </section>
+    <div id="entities-status"></div>
+    <section>
+      <h3>All Entities</h3>
+      <div id="entities-list">Click refresh to load.</div>
+      <div class="actions"><button class="btn-secondary" onclick="loadEntities()">Refresh</button></div>
+    </section>
+    <div id="entity-detail"></div>
   </div>
 
   <!-- Labels -->
   <div id="panel-labels" class="panel">
     <section>
-      <h3>Add Label</h3>
+      <h3>Address Label</h3>
       <div class="row">
-        <div><label>Address</label><input id="lbl-addr" type="text" placeholder="bc1q..."></div>
-        <div><label>Entity Name</label><input id="lbl-name" type="text" placeholder="Bull Bitcoin"></div>
-        <div><label>Category</label><input id="lbl-cat" type="text" placeholder="internal"></div>
+        <div><label>Address</label><input id="albl-addr" type="text" placeholder="bc1q..."></div>
+        <div><label>Label</label><input id="albl-text" type="text" placeholder="Freeform text or JSON"></div>
       </div>
       <div class="actions">
-        <button class="btn-primary" onclick="addLabel()">Add Label</button>
+        <button class="btn-primary" onclick="setAddrLabel()">Set Label</button>
+        <button class="btn-danger" onclick="delAddrLabel()">Remove</button>
       </div>
     </section>
     <section>
-      <h3>Import CSV</h3>
-      <textarea id="lbl-csv" placeholder="address,entity_name,category&#10;bc1q...,Bull Bitcoin,internal&#10;1A1z...,Flagged Wallet,scam"></textarea>
-      <div class="actions">
-        <button class="btn-primary" onclick="importCsv()">Import</button>
-      </div>
-    </section>
-    <section>
-      <h3>Delete Label</h3>
+      <h3>Transaction Label</h3>
       <div class="row">
-        <div><label>Address</label><input id="lbl-del-addr" type="text" placeholder="bc1q..."></div>
-        <div style="display:flex;align-items:flex-end"><button class="btn-danger" onclick="deleteLabel()">Delete</button></div>
+        <div><label>Transaction ID</label><input id="tlbl-txid" type="text" placeholder="64-character hex txid"></div>
+        <div><label>Label</label><input id="tlbl-text" type="text" placeholder="Freeform text or JSON"></div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" onclick="setTxLabel()">Set Label</button>
+        <button class="btn-danger" onclick="delTxLabel()">Remove</button>
       </div>
     </section>
     <div id="labels-status"></div>
-    <section>
-      <h3>Statistics</h3>
-      <div id="labels-stats">Click refresh to load.</div>
-      <div class="actions"><button class="btn-secondary" onclick="loadStats()">Refresh Stats</button></div>
-    </section>
   </div>
 
-  <!-- Check Address -->
-  <div id="panel-check" class="panel">
-    <div class="field">
-      <label>Address (single)</label>
-      <input id="check-addr" type="text" placeholder="bc1q...">
-    </div>
-    <div class="actions">
-      <button class="btn-primary" onclick="checkAddress()">Check</button>
-    </div>
-    <section style="margin-top:16px">
-      <h3>Batch Check</h3>
-      <textarea id="check-batch" placeholder="One address per line&#10;bc1q...&#10;1A1z..."></textarea>
-      <div class="actions">
-        <button class="btn-primary" onclick="batchCheck()">Batch Check</button>
-      </div>
+  <!-- Lookup -->
+  <div id="panel-lookup" class="panel">
+    <section>
+      <h3>Address Lookup</h3>
+      <div class="field"><label>Address</label><input id="look-addr" type="text" placeholder="bc1q..."></div>
+      <div class="actions"><button class="btn-primary" onclick="lookupAddr()">Lookup</button></div>
     </section>
-    <div id="check-status"></div>
-    <div id="check-result"></div>
+    <section>
+      <h3>Batch Address Lookup</h3>
+      <textarea id="look-batch" placeholder="One address per line"></textarea>
+      <div class="actions"><button class="btn-primary" onclick="batchLookupAddr()">Batch Lookup</button></div>
+    </section>
+    <section>
+      <h3>Transaction Label Lookup</h3>
+      <div class="field"><label>Transaction ID</label><input id="look-txid" type="text" placeholder="64-character hex txid"></div>
+      <div class="actions"><button class="btn-primary" onclick="lookupTxLabel()">Lookup</button></div>
+    </section>
+    <div id="lookup-status"></div>
+    <div id="lookup-result"></div>
   </div>
 </div>
 
 <script>
-// ── API helpers ──
 function api() { return document.getElementById('apiUrl').value.replace(/\/$/, ''); }
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function setStatus(id, type, msg) { document.getElementById(id).innerHTML = `<div class="status ${type}">${msg}</div>`; }
+function gradeClass(g) { if (g === 'A+') return 'grade-a'; return 'grade-' + g.toLowerCase(); }
 
 async function post(path, body, raw) {
   const opts = { method: 'POST', headers: {} };
-  if (raw) {
-    opts.headers['Content-Type'] = 'text/csv';
-    opts.body = body;
-  } else {
-    opts.headers['Content-Type'] = 'application/json';
-    opts.body = JSON.stringify(body);
-  }
+  if (raw) { opts.headers['Content-Type'] = 'text/csv'; opts.body = body; }
+  else { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
   const res = await fetch(api() + path, opts);
   const data = await res.json();
   if (data.error) throw new Error(data.message);
   return data;
 }
-
-async function get(path) {
-  const res = await fetch(api() + path);
-  const data = await res.json();
-  if (data.error) throw new Error(data.message);
-  return data;
+async function get(path) { const r = await fetch(api() + path); const d = await r.json(); if (d.error) throw new Error(d.message); return d; }
+async function put(path, body) {
+  const r = await fetch(api() + path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const d = await r.json(); if (d.error) throw new Error(d.message); return d;
 }
+async function del(path) { const r = await fetch(api() + path, { method: 'DELETE' }); return r.json(); }
 
-async function del(path) {
-  const res = await fetch(api() + path, { method: 'DELETE' });
-  return res.json();
-}
-
-// ── Tabs ──
+// Tabs
 document.querySelectorAll('.tab').forEach(tab => {
   tab.onclick = () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -272,78 +231,51 @@ document.querySelectorAll('.tab').forEach(tab => {
   };
 });
 
-// ── Health check ──
+// Health
 async function checkHealth() {
-  const dot = document.getElementById('statusDot');
-  try {
-    await get('/api/v1/health');
-    dot.classList.add('ok');
-  } catch { dot.classList.remove('ok'); }
+  try { await get('/api/v1/health'); document.getElementById('statusDot').classList.add('ok'); }
+  catch { document.getElementById('statusDot').classList.remove('ok'); }
 }
 setInterval(checkHealth, 5000);
 document.getElementById('apiUrl').addEventListener('change', checkHealth);
 checkHealth();
 
-// ── Status helpers ──
-function setStatus(id, type, msg) {
-  document.getElementById(id).innerHTML = `<div class="status ${type}">${msg}</div>`;
+// JSON block
+function jsonBlock(data) {
+  return `<div class="json-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Show raw JSON</div><div class="json-viewer">${esc(JSON.stringify(data, null, 2))}</div>`;
 }
 
-// ── Grade class ──
-function gradeClass(g) {
-  if (g === 'A+') return 'grade-a';
-  return 'grade-' + g.toLowerCase();
-}
-
-// ── Render findings ──
+// Render findings
 function renderFindings(findings) {
-  if (!findings || !findings.length) return '<p style="color:#555;font-size:13px">No findings.</p>';
+  if (!findings?.length) return '';
   return findings.map(f => {
-    const impact = f.scoreImpact > 0 ? `<span class="finding-impact pos">+${f.scoreImpact}</span>`
-      : f.scoreImpact < 0 ? `<span class="finding-impact neg">${f.scoreImpact}</span>` : '';
-    return `<div class="finding ${f.severity}">
-      ${impact}
-      <div class="finding-title">${esc(f.title)}</div>
-      <div class="finding-meta">${esc(f.id)} - ${f.severity}${f.confidence ? ' - ' + f.confidence : ''}</div>
-    </div>`;
+    const imp = f.scoreImpact > 0 ? `<span class="finding-impact pos">+${f.scoreImpact}</span>` : f.scoreImpact < 0 ? `<span class="finding-impact neg">${f.scoreImpact}</span>` : '';
+    return `<div class="finding ${f.severity}">${imp}<div class="finding-title">${esc(f.title)}</div><div class="finding-meta">${esc(f.id)} - ${f.severity}${f.confidence ? ' - ' + f.confidence : ''}</div></div>`;
   }).join('');
 }
 
-// ── Render entities ──
-function renderEntities(entities) {
-  if (!entities || !entities.length) return '<p style="color:#555;font-size:13px">No entities detected.</p>';
-  return entities.map(e => {
-    const tags = [
-      `<span class="tag tag-${e.origin}">${e.origin}</span>`,
-      `<span class="tag tag-${e.direction}">${e.direction}</span>`,
-      e.ofac ? '<span class="tag tag-ofac">OFAC</span>' : '',
-      e.coinJoinBarrier ? '<span class="tag" style="background:#28d06515;color:#28d065">CJ barrier</span>' : '',
-    ].filter(Boolean).join(' ');
-    return `<div class="entity">
-      <div class="entity-name">${esc(e.entityName)} <span style="color:#888;font-weight:400">(${esc(e.category)})</span> ${tags}</div>
-      <div class="entity-meta">
-        <span>Hops: <b>${e.hops}</b></span>
-        <span>Taint: <b>${e.taintFraction !== null ? (e.taintFraction * 100).toFixed(1) + '%' : '-'}</b></span>
-        <span>Peel chain: <b>${e.onPeelChain ? (e.peelChainConfidence * 100).toFixed(1) + '%' : '-'}</b></span>
-        <span style="color:#555;font-size:11px">${esc(e.address.slice(0, 16))}...</span>
-      </div>
-    </div>`;
-  }).join('');
+// Render custom entities
+function renderCustomEntities(entities) {
+  if (!entities?.length) return '';
+  return entities.map(e => `<div class="entity"><div class="entity-name">${esc(e.entityName)} <span class="tag tag-cat">${esc(e.category)}</span> <span class="tag tag-${e.direction}">${e.direction}</span></div><div class="entity-meta"><span>Hop ${e.hops}</span><span style="color:#555;font-size:11px">${esc(e.address.slice(0,20))}...</span></div></div>`).join('');
 }
 
-// ── JSON toggle ──
-function jsonBlock(id, data) {
-  return `<div class="json-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Show raw JSON</div>
-    <div id="${id}" class="json-viewer">${esc(JSON.stringify(data, null, 2))}</div>`;
+// Render address labels
+function renderAddrLabels(labels) {
+  if (!labels?.length) return '';
+  return labels.map(l => `<div class="entity"><div class="entity-meta"><span class="tag tag-${l.direction}">${l.direction}</span> <span>Hop ${l.hops}</span> <span style="color:#555">${esc(l.address.slice(0,20))}...</span></div><div style="font-size:13px;margin-top:4px;color:#eab308">${esc(l.label)}</div></div>`).join('');
 }
 
-function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+// Render tx labels
+function renderTxLabels(labels) {
+  if (!labels?.length) return '';
+  return labels.map(l => `<div class="entity"><div class="entity-meta"><span>Hop ${l.hops}</span> <span style="color:#555">${esc(l.txid.slice(0,16))}...</span></div><div style="font-size:13px;margin-top:4px;color:#eab308">${esc(l.label)}</div></div>`).join('');
+}
 
 // ── Scan TX ──
 async function scanTx() {
-  const btn = document.getElementById('scan-btn');
-  btn.disabled = true;
-  setStatus('scan-status', 'loading', '<span class="spinner"></span> Scanning transaction...');
+  const btn = document.getElementById('scan-btn'); btn.disabled = true;
+  setStatus('scan-status', 'loading', '<span class="spinner"></span> Scanning...');
   document.getElementById('scan-result').innerHTML = '';
   try {
     const data = await post('/api/v1/scan/tx', {
@@ -352,37 +284,31 @@ async function scanTx() {
       chainDepth: Number(document.getElementById('scan-depth').value),
       minSats: Number(document.getElementById('scan-minsats').value),
     });
-    setStatus('scan-status', 'success', `Analysis complete in ${data.txInfo ? '' : ''}Score: ${data.score}/100`);
-    document.getElementById('scan-result').innerHTML = `
-      <div class="result">
-        <div class="result-header">
-          <div class="grade ${gradeClass(data.grade)}">${data.grade}</div>
-          <div>
-            <div style="font-size:20px;font-weight:700;color:#fff">${data.score}/100</div>
-            <div class="score-text">${data.txInfo ? data.txInfo.inputs + ' in / ' + data.txInfo.outputs + ' out - ' + data.txInfo.fee + ' sats fee' : ''}</div>
-          </div>
-          ${data.txType ? `<div class="tx-type">${data.txType}</div>` : ''}
-        </div>
-        <section><h3>Findings (${data.findings.length})</h3>${renderFindings(data.findings)}</section>
-        ${data.entities && data.entities.length ? `<section><h3>Entities (${data.entities.length})</h3>${renderEntities(data.entities)}</section>` : ''}
-        ${data.chainAnalysis ? `<section><h3>Chain Analysis</h3>
-          <div style="font-size:13px;color:#888">
-            Backward: ${data.chainAnalysis.backward.txsFetched} txs fetched, ${data.chainAnalysis.backward.layers.length} layers<br>
-            Forward: ${data.chainAnalysis.forward.txsFetched} txs fetched, ${data.chainAnalysis.forward.layers.length} layers
-          </div></section>` : ''}
-        ${data.recommendation ? `<section><h3>Recommendation</h3>
-          <div style="font-size:13px">${esc(data.recommendation.headline)} <span class="tag" style="background:#f9731615;color:#f97316">${data.recommendation.urgency}</span></div></section>` : ''}
-        ${jsonBlock('scan-json', data)}
-      </div>`;
-  } catch (err) {
-    setStatus('scan-status', 'error', err.message);
-  }
+    setStatus('scan-status', 'success', `Score: ${data.score}/100`);
+    const ce = data.customEntities || [];
+    const al = data.addressLabels || [];
+    const tl = data.transactionLabels || [];
+    document.getElementById('scan-result').innerHTML = `<div class="result">
+      <div class="result-header">
+        <div class="grade ${gradeClass(data.grade)}">${data.grade}</div>
+        <div><div style="font-size:20px;font-weight:700;color:#fff">${data.score}/100</div>
+        <div style="font-size:12px;color:#888">${data.txInfo ? data.txInfo.inputs + ' in / ' + data.txInfo.outputs + ' out - ' + data.txInfo.fee + ' sats fee' : ''}</div></div>
+        ${data.txType ? `<div class="tx-type">${data.txType}</div>` : ''}
+      </div>
+      <section><h3>Findings (${data.findings.length})</h3>${renderFindings(data.findings)}</section>
+      ${ce.length ? `<section><h3>Custom Entities (${ce.length})</h3>${renderCustomEntities(ce)}</section>` : ''}
+      ${al.length ? `<section><h3>Address Labels (${al.length})</h3>${renderAddrLabels(al)}</section>` : ''}
+      ${tl.length ? `<section><h3>Transaction Labels (${tl.length})</h3>${renderTxLabels(tl)}</section>` : ''}
+      ${data.chainAnalysis ? `<section><h3>Chain Analysis</h3><div style="font-size:13px;color:#888">Backward: ${data.chainAnalysis.backward.txsFetched} txs, ${data.chainAnalysis.backward.layers.length} layers | Forward: ${data.chainAnalysis.forward.txsFetched} txs, ${data.chainAnalysis.forward.layers.length} layers</div></section>` : ''}
+      ${jsonBlock(data)}
+    </div>`;
+  } catch (err) { setStatus('scan-status', 'error', err.message); }
   btn.disabled = false;
 }
 
 // ── Chain Trace ──
 async function chainTrace() {
-  setStatus('trace-status', 'loading', '<span class="spinner"></span> Tracing transaction graph...');
+  setStatus('trace-status', 'loading', '<span class="spinner"></span> Tracing...');
   document.getElementById('trace-result').innerHTML = '';
   try {
     const data = await post('/api/v1/chain-trace', {
@@ -391,111 +317,163 @@ async function chainTrace() {
       direction: document.getElementById('trace-dir').value,
       minSats: Number(document.getElementById('trace-minsats').value),
     });
-    const bk = data.backward;
-    const fw = data.forward;
-    setStatus('trace-status', 'success', `Trace complete - ${data.entities.length} entities found`);
-    document.getElementById('trace-result').innerHTML = `
-      <div class="result">
-        <div style="font-size:13px;color:#888;margin-bottom:12px">
-          ${bk ? `Backward: ${bk.txsFetched} txs, ${bk.layers.length} layers${bk.aborted ? ' (aborted)' : ''}` : ''}
-          ${bk && fw ? ' | ' : ''}
-          ${fw ? `Forward: ${fw.txsFetched} txs, ${fw.layers.length} layers${fw.aborted ? ' (aborted)' : ''}` : ''}
+    const bk = data.backward, fw = data.forward;
+    const ce = data.customEntities || [], al = data.addressLabels || [], tl = data.transactionLabels || [];
+    setStatus('trace-status', 'success', `${ce.length} entities, ${al.length} addr labels, ${tl.length} tx labels`);
+    document.getElementById('trace-result').innerHTML = `<div class="result">
+      <div style="font-size:13px;color:#888;margin-bottom:12px">
+        ${bk ? `Backward: ${bk.txsFetched} txs, ${bk.layers.length} layers` : ''}${bk && fw ? ' | ' : ''}${fw ? `Forward: ${fw.txsFetched} txs, ${fw.layers.length} layers` : ''}
+      </div>
+      ${data.findings?.length ? `<section><h3>Findings (${data.findings.length})</h3>${renderFindings(data.findings)}</section>` : ''}
+      ${ce.length ? `<section><h3>Custom Entities (${ce.length})</h3>${renderCustomEntities(ce)}</section>` : ''}
+      ${al.length ? `<section><h3>Address Labels (${al.length})</h3>${renderAddrLabels(al)}</section>` : ''}
+      ${tl.length ? `<section><h3>Transaction Labels (${tl.length})</h3>${renderTxLabels(tl)}</section>` : ''}
+      ${jsonBlock(data)}
+    </div>`;
+  } catch (err) { setStatus('trace-status', 'error', err.message); }
+}
+
+// ── Entities ──
+async function createEntity() {
+  try {
+    const data = await post('/api/v1/entities', {
+      name: document.getElementById('ent-name').value.trim(),
+      category: document.getElementById('ent-cat').value.trim(),
+      description: document.getElementById('ent-desc').value.trim() || undefined,
+    });
+    setStatus('entities-status', 'success', `Created entity #${data.id}: ${data.name}`);
+    document.getElementById('ent-name').value = '';
+    document.getElementById('ent-cat').value = '';
+    document.getElementById('ent-desc').value = '';
+    loadEntities();
+  } catch (err) { setStatus('entities-status', 'error', err.message); }
+}
+
+async function loadEntities() {
+  try {
+    const data = await get('/api/v1/entities');
+    if (!data.entities.length) { document.getElementById('entities-list').innerHTML = '<div style="color:#555">No entities.</div>'; return; }
+    document.getElementById('entities-list').innerHTML = data.entities.map(e =>
+      `<div class="entity-card">
+        <div class="entity-card-header">
+          <div><span class="entity-card-name clickable" onclick="showEntity(${e.id})">${esc(e.name)}</span> <span class="tag tag-cat">${esc(e.category)}</span></div>
+          <button class="btn-danger" style="padding:4px 10px;font-size:11px" onclick="deleteEntity(${e.id})">Delete</button>
         </div>
-        ${data.findings.length ? `<section><h3>Findings (${data.findings.length})</h3>${renderFindings(data.findings)}</section>` : ''}
-        <section><h3>Entities (${data.entities.length})</h3>${renderEntities(data.entities)}</section>
-        ${jsonBlock('trace-json', data)}
-      </div>`;
-  } catch (err) {
-    setStatus('trace-status', 'error', err.message);
-  }
+        ${e.description ? `<div class="entity-card-meta">${esc(e.description)}</div>` : ''}
+      </div>`
+    ).join('');
+  } catch (err) { setStatus('entities-status', 'error', err.message); }
+}
+
+async function showEntity(id) {
+  try {
+    const [entity, addrs] = await Promise.all([get(`/api/v1/entities/${id}`), get(`/api/v1/entities/${id}/addresses`)]);
+    document.getElementById('entity-detail').innerHTML = `
+      <section style="margin-top:16px">
+        <h3>${esc(entity.name)} - Addresses (${entity.addressCount})</h3>
+        <div class="row" style="margin-top:8px">
+          <div><input id="ent-add-addr" type="text" placeholder="bc1q... (one per line for batch)" style="font-size:12px"></div>
+          <div style="flex:0"><button class="btn-primary" style="white-space:nowrap" onclick="addEntityAddr(${id})">Add</button></div>
+        </div>
+        <div class="addr-list">${addrs.addresses.length ? addrs.addresses.map(a =>
+          `<div class="addr-item"><span style="font-family:monospace">${esc(a.address)}</span><button class="btn-danger" style="padding:2px 8px;font-size:10px" onclick="removeEntityAddr(${id},'${esc(a.address)}')">x</button></div>`
+        ).join('') : '<div style="color:#555;font-size:12px;padding:8px 0">No addresses mapped.</div>'}</div>
+      </section>`;
+  } catch (err) { setStatus('entities-status', 'error', err.message); }
+}
+
+async function addEntityAddr(id) {
+  const input = document.getElementById('ent-add-addr').value.trim();
+  const addresses = input.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!addresses.length) return;
+  try {
+    await post(`/api/v1/entities/${id}/addresses`, { addresses });
+    showEntity(id);
+  } catch (err) { setStatus('entities-status', 'error', err.message); }
+}
+
+async function removeEntityAddr(id, addr) {
+  try { await del(`/api/v1/entities/${id}/addresses/${encodeURIComponent(addr)}`); showEntity(id); }
+  catch (err) { setStatus('entities-status', 'error', err.message); }
+}
+
+async function deleteEntity(id) {
+  try {
+    await del(`/api/v1/entities/${id}`);
+    setStatus('entities-status', 'success', 'Entity deleted');
+    document.getElementById('entity-detail').innerHTML = '';
+    loadEntities();
+  } catch (err) { setStatus('entities-status', 'error', err.message); }
 }
 
 // ── Labels ──
-async function addLabel() {
-  try {
-    const data = await post('/api/v1/labels', {
-      address: document.getElementById('lbl-addr').value.trim(),
-      entityName: document.getElementById('lbl-name').value.trim(),
-      category: document.getElementById('lbl-cat').value.trim(),
-    });
-    setStatus('labels-status', 'success', `Added ${data.added} label(s)`);
-  } catch (err) { setStatus('labels-status', 'error', err.message); }
+async function setAddrLabel() {
+  const addr = document.getElementById('albl-addr').value.trim();
+  const label = document.getElementById('albl-text').value.trim();
+  if (!addr || !label) return;
+  try { await put(`/api/v1/addresses/${encodeURIComponent(addr)}/label`, { label }); setStatus('labels-status', 'success', 'Address label set'); }
+  catch (err) { setStatus('labels-status', 'error', err.message); }
 }
-
-async function importCsv() {
-  try {
-    const data = await post('/api/v1/labels/import', document.getElementById('lbl-csv').value, true);
-    setStatus('labels-status', 'success', `Imported ${data.imported}, errors: ${data.errors}`);
-  } catch (err) { setStatus('labels-status', 'error', err.message); }
-}
-
-async function deleteLabel() {
-  try {
-    const data = await del('/api/v1/labels/' + encodeURIComponent(document.getElementById('lbl-del-addr').value.trim()));
-    setStatus('labels-status', data.deleted ? 'success' : 'error', data.deleted ? 'Label deleted' : 'Label not found');
-  } catch (err) { setStatus('labels-status', 'error', err.message); }
-}
-
-async function loadStats() {
-  try {
-    const data = await get('/api/v1/labels/stats');
-    document.getElementById('labels-stats').innerHTML = `
-      <div style="font-size:14px;margin-bottom:8px"><b>${data.count}</b> custom labels</div>
-      <div style="font-size:13px;color:#888">Categories: ${data.categories.length ? data.categories.map(c => `<span class="tag tag-custom">${esc(c)}</span>`).join(' ') : 'none'}</div>`;
-  } catch (err) { setStatus('labels-status', 'error', err.message); }
-}
-
-// ── Check Address ──
-async function checkAddress() {
-  const addr = document.getElementById('check-addr').value.trim();
+async function delAddrLabel() {
+  const addr = document.getElementById('albl-addr').value.trim();
   if (!addr) return;
-  setStatus('check-status', 'loading', '<span class="spinner"></span> Checking...');
-  try {
-    const data = await get('/api/v1/labels/check/' + encodeURIComponent(addr));
-    if (!data.labels.length) {
-      setStatus('check-status', 'error', 'No labels found for this address');
-      document.getElementById('check-result').innerHTML = '';
-      return;
-    }
-    setStatus('check-status', 'success', `${data.labels.length} label(s) found`);
-    document.getElementById('check-result').innerHTML = `
-      <table class="label-table">
-        <tr><th>Entity</th><th>Category</th><th>Source</th><th>Origin</th><th>OFAC</th></tr>
-        ${data.labels.map(l => `<tr>
-          <td>${esc(l.entityName)}</td>
-          <td><span class="tag tag-custom">${esc(l.category)}</span></td>
-          <td>${esc(l.source)}</td>
-          <td><span class="tag tag-${l.origin}">${l.origin}</span></td>
-          <td>${l.ofac ? '<span class="tag tag-ofac">YES</span>' : '-'}</td>
-        </tr>`).join('')}
-      </table>`;
-  } catch (err) { setStatus('check-status', 'error', err.message); }
+  try { const r = await del(`/api/v1/addresses/${encodeURIComponent(addr)}/label`); setStatus('labels-status', r.removed ? 'success' : 'error', r.removed ? 'Label removed' : 'No label found'); }
+  catch (err) { setStatus('labels-status', 'error', err.message); }
+}
+async function setTxLabel() {
+  const txid = document.getElementById('tlbl-txid').value.trim();
+  const label = document.getElementById('tlbl-text').value.trim();
+  if (!txid || !label) return;
+  try { await put(`/api/v1/transactions/${txid}/label`, { label }); setStatus('labels-status', 'success', 'Transaction label set'); }
+  catch (err) { setStatus('labels-status', 'error', err.message); }
+}
+async function delTxLabel() {
+  const txid = document.getElementById('tlbl-txid').value.trim();
+  if (!txid) return;
+  try { const r = await del(`/api/v1/transactions/${txid}/label`); setStatus('labels-status', r.removed ? 'success' : 'error', r.removed ? 'Label removed' : 'No label found'); }
+  catch (err) { setStatus('labels-status', 'error', err.message); }
 }
 
-async function batchCheck() {
-  const lines = document.getElementById('check-batch').value.trim().split('\n').map(l => l.trim()).filter(Boolean);
-  if (!lines.length) return;
-  setStatus('check-status', 'loading', '<span class="spinner"></span> Checking ' + lines.length + ' addresses...');
+// ── Lookup ──
+async function lookupAddr() {
+  const addr = document.getElementById('look-addr').value.trim();
+  if (!addr) return;
+  setStatus('lookup-status', 'loading', '<span class="spinner"></span> Looking up...');
   try {
-    const data = await post('/api/v1/labels/check', { addresses: lines });
+    const data = await get(`/api/v1/addresses/${encodeURIComponent(addr)}`);
+    setStatus('lookup-status', 'success', 'Found');
+    document.getElementById('lookup-result').innerHTML = `
+      <div style="margin-top:12px">
+        <div style="font-size:13px"><b>Entity:</b> ${data.entity ? `${esc(data.entity.name)} <span class="tag tag-cat">${esc(data.entity.category)}</span>` : '<span style="color:#555">None</span>'}</div>
+        <div style="font-size:13px;margin-top:4px"><b>Label:</b> ${data.label ? `<span style="color:#eab308">${esc(data.label)}</span>` : '<span style="color:#555">None</span>'}</div>
+      </div>`;
+  } catch (err) { setStatus('lookup-status', 'error', err.message); document.getElementById('lookup-result').innerHTML = ''; }
+}
+
+async function batchLookupAddr() {
+  const lines = document.getElementById('look-batch').value.trim().split('\n').map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return;
+  setStatus('lookup-status', 'loading', `<span class="spinner"></span> Looking up ${lines.length} addresses...`);
+  try {
+    const data = await post('/api/v1/lookup/addresses', { addresses: lines });
     const entries = Object.entries(data.results);
-    const noMatch = lines.length - entries.length;
-    setStatus('check-status', 'success', `${entries.length} matched, ${noMatch} no match`);
-    if (!entries.length) {
-      document.getElementById('check-result').innerHTML = '<p style="color:#555;font-size:13px">No matches found.</p>';
-      return;
-    }
-    document.getElementById('check-result').innerHTML = `
-      <table class="label-table">
-        <tr><th>Address</th><th>Entity</th><th>Category</th><th>Origin</th></tr>
-        ${entries.map(([addr, labels]) => labels.map(l => `<tr>
-          <td style="font-size:12px">${esc(addr.slice(0, 20))}...</td>
-          <td>${esc(l.entityName)}</td>
-          <td><span class="tag tag-custom">${esc(l.category)}</span></td>
-          <td><span class="tag tag-${l.origin}">${l.origin}</span></td>
-        </tr>`).join('')).join('')}
-      </table>`;
-  } catch (err) { setStatus('check-status', 'error', err.message); }
+    setStatus('lookup-status', 'success', `${entries.length} matched, ${lines.length - entries.length} no match`);
+    if (!entries.length) { document.getElementById('lookup-result').innerHTML = '<div style="color:#555;margin-top:12px">No matches.</div>'; return; }
+    document.getElementById('lookup-result').innerHTML = `<table class="label-table"><tr><th>Address</th><th>Entity</th><th>Label</th></tr>
+      ${entries.map(([addr, info]) => `<tr><td style="font-size:11px">${esc(addr.slice(0,24))}...</td><td>${info.entity ? `${esc(info.entity.name)} <span class="tag tag-cat">${esc(info.entity.category)}</span>` : '-'}</td><td>${info.label ? `<span style="color:#eab308">${esc(info.label)}</span>` : '-'}</td></tr>`).join('')}</table>`;
+  } catch (err) { setStatus('lookup-status', 'error', err.message); }
+}
+
+async function lookupTxLabel() {
+  const txid = document.getElementById('look-txid').value.trim();
+  if (!txid) return;
+  try {
+    const data = await get(`/api/v1/transactions/${txid}/label`);
+    setStatus('lookup-status', data.label ? 'success' : 'error', data.label ? 'Found' : 'No label');
+    document.getElementById('lookup-result').innerHTML = data.label
+      ? `<div style="margin-top:12px;font-size:13px"><b>Label:</b> <span style="color:#eab308">${esc(data.label)}</span></div>`
+      : '';
+  } catch (err) { setStatus('lookup-status', 'error', err.message); }
 }
 </script>
 </body>
